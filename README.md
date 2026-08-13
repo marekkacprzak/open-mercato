@@ -104,6 +104,28 @@ Read more on the [Open Mercato Architecture](https://docs.openmercato.com/archit
 
 ## Getting Started
 
+### run dev containers stup on Mac:
+
+To deploy in mac os dev containers at host docker run:
+1. resize docker memory limit to 20GB or more
+
+2. chage user watches limit:
+
+docker run -it --privileged --pid=host justincormack/nsenter1
+
+sysctl -w \ fs.inotify.max_user_watches=4194304 \ fs.inotify.max_user_instances=4096 \ 
+fs.inotify.max_queued_events=65536  
+
+printf '# Open Mercato dev server file-watch limits\nfs.inotify.max_user_watches=4194304\nfs.inotify.max_user_instances=4096\nfs.inotify.max_queued_events=65536\n' \ | tee /etc/sysctl.d/99-open-mercato-inotify.conf >/dev/null
+
+sysctl --system
+
+exit
+
+3. start project from vs code - click suggestion to run in dev containers.
+
+4. after build run: yarn dev
+
 ### ⚡ Quick start
 
 **You need:** [Node.js 24](https://nodejs.org/en/download) · [Git](https://git-scm.com/) · PostgreSQL + Redis (easiest via [Docker Desktop](https://www.docker.com/products/docker-desktop/))
